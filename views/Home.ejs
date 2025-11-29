@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('./partials/head') %>
+    <title>Homepage</title>
+
+    <style>
+      .blog-card img {
+        height: 200px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+
+  <body>
+    <%- include('./partials/nav') %>
+
+    <div class="container mt-4">
+      <h2 class="mb-4 fw-bold">Latest Blogs</h2>
+
+      <div class="row">
+
+        <% if (blog.length === 0) { %>
+          <p>No blogs yet. Be the first to post!</p>
+        <% } %>
+
+        <% blog.forEach(b => { %>
+
+          <div class="col-md-4 mb-4">
+            <div class="card blog-card shadow-sm">
+
+              <!-- Blog Cover Image -->
+              <% if (b.coverImageUrl) { %>
+                <img src="<%= b.coverImageUrl %>" class="card-img-top" alt="Blog Image">
+              <% } else { %>
+                <img src="https://via.placeholder.com/400x200" class="card-img-top">
+              <% } %>
+
+              <div class="card-body">
+
+                <!-- Blog Title -->
+                <h5 class="card-title fw-bold"><%= b.title %></h5>
+
+                <!-- Blog Content Preview -->
+                <p class="card-text">
+                  <%= b.content.substring(0, 120) %>...
+                </p>
+
+                <!-- Read More Button -->
+                <a href="/blog/<%= b._id %>" class="btn btn-primary btn-sm">
+                  Read More
+                </a>
+
+              </div>
+
+            </div>
+          </div>
+
+        <% }) %>
+
+      </div>
+    </div>
+
+    <%- include('./partials/script') %>
+  </body>
+</html>

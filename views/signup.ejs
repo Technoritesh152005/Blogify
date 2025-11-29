@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('./partials/head') %>
+    <title>Signup</title>
+
+    <style>
+      body {
+        background-color: #f7f7f7;
+      }
+      .signup-container {
+        max-width: 450px;
+        margin: 60px auto;
+        padding: 30px;
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <%- include('./partials/nav') %>
+
+    <div class="signup-container">
+      <h3 class="text-center mb-4">Create an Account</h3>
+
+      <form action="/signup" method="POST">
+<!-- HTML form action always goes to the Express server URL,
+NOT to index.js or routes folder directly.
+Express matches the URL using your server’s route setup.
+🔥 Think like This: -->
+<!-- “Form action → Server receives URL → Express matches that URL → Calls correct route handler” -->
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input
+            type="text"
+            name="fullName"
+            class="form-control"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            name="email"
+            class="form-control"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input
+            type="password"
+            name="password"
+            class="form-control"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          Sign Up
+        </button>
+
+        <p class="text-center mt-3 mb-0">
+          Already have an account?
+          <a href="/signin">Sign In</a>
+        </p>
+      </form>
+    </div>
+
+    <%- include('./partials/script') %>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<nav class="navbar navbar-expand-lg" style="background: #1e1f26;">
+  <div class="container-fluid">
+
+    <!-- Brand -->
+    <a class="navbar-brand text-warning fw-bold fs-4" href="/">
+      Blog<span class="text-info">App</span>
+    </a>
+
+    <button
+      class="navbar-toggler text-light"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavDropdown"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+
+      <ul class="navbar-nav ms-auto">
+
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link text-light mx-2" href="/">Home</a>
+        </li>
+
+        <% if (locals.user) { %>
+
+          <!-- Add Blog -->
+          <li class="nav-item">
+            <a class="nav-link text-light mx-2" href="/blog/add-new">Add Blog</a>
+          </li>
+
+          <!-- User Dropdown -->
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle text-info fw-semibold mx-2"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+            >
+              <%= locals.user.fullName %>
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li>
+                <a class="dropdown-item text-danger fw-semibold" href="/logout">Logout</a>
+              </li>
+            </ul>
+          </li>
+
+        <% } else { %>
+
+          <!-- Signup -->
+          <li class="nav-item">
+            <a class="nav-link text-success fw-semibold mx-2" href="/user/signup">
+              Create Account
+            </a>
+          </li>
+
+          <!-- Signin -->
+          <li class="nav-item">
+            <a class="nav-link text-info fw-semibold mx-2" href="/signin">
+              Sign In
+            </a>
+          </li>
+
+        <% } %>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Global error message -->
+<% if (locals.error) { %>
+  <div class="container mt-4">
+    <div class="alert alert-danger text-center">
+      <%= locals.error %>
+    </div>
+  </div>
+<% } %>

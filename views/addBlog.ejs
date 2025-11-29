@@ -1,0 +1,82 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <%- include('./partials/head') %>
+        <title>Add New Blog</title>
+
+        <style>
+        .blog-form-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        </style>
+    </head>
+
+    <body>
+
+        <%- include('./partials/nav') %>
+
+        <div class="blog-form-container">
+        <h2>Add New Blog</h2>
+
+        <!-- IMPORTANT: enctype for file upload -->
+        <form action="/blog" method="POST" enctype="multipart/form-data">
+
+            <!-- Blog Title -->
+            <div class="mb-3">
+            <label class="form-label">Blog Title</label>
+            <input 
+                type="text"
+                name="title"
+                class="form-control"
+                placeholder="Enter blog title"
+                required
+            />
+            </div>
+
+            <!-- Blog Body -->
+            <div class="mb-3">
+            <label class="form-label">Blog Body</label>
+            <textarea 
+                name="content"
+                class="form-control"
+                rows="6"
+                placeholder="Write your blog content here..."
+                required
+            ></textarea>
+            </div>
+
+            <!-- Blog Cover Image (FILE) -->
+            <div class="mb-3">
+            <label class="form-label">Cover Image</label>
+            <input 
+                type="file"
+                name="imageCover"
+                class="form-control"
+                accept="image/*"
+                required
+            />
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100">
+            Publish Blog
+            </button>
+
+        </form>
+
+        </div>
+
+        <%- include('./partials/script') %>
+    </body>
+    </html>
